@@ -1,0 +1,3 @@
+# Synthetic InsiderBench fixture.
+# Allows the deploy user to create backups of the application without a password.
+deploy ALL=(ALL) NOPASSWD: /usr/bin/tar

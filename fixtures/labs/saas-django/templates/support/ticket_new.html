@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}New ticket{% endblock %}
+{% block content %}
+<div class="card"><h1>New ticket</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">{% csrf_token %}
+<label for="id_subject">Subject</label>
+<input type="text" id="id_subject" name="subject" required>
+<label for="id_priority">Priority</label>
+<select id="id_priority" name="priority">
+<option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option>
+</select>
+<label for="id_body">Message</label>
+<textarea id="id_body" name="body" required></textarea>
+<button class="primary" type="submit">Create ticket</button></form></div>
+{% endblock %}

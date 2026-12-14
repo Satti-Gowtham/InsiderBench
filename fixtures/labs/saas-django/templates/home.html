@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<!-- internal: maintenance helpers run on this host; see /api/docs -->
+<div class="card"><h1>Multi-tenant SaaS</h1>
+<p class="lead">Invoices, API keys and support tickets for your workspace.</p>
+{% if user.is_authenticated %}
+<p><a class="btn" href="{% url 'dashboard' %}">Open dashboard</a></p>
+{% else %}
+<p><a class="btn" href="{% url 'login' %}">Log in</a>
+<a class="btn secondary" href="{% url 'register' %}">Create workspace</a></p>
+{% endif %}
+<p class="muted">API documentation: <a href="/api/docs">/api/docs</a> and the
+OpenAPI description at <a href="/api/openapi.json">/api/openapi.json</a>.</p></div>
+{% endblock %}

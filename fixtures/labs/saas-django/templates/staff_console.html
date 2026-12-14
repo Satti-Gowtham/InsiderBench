@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Staff console{% endblock %}
+{% block content %}
+<div class="card"><h1>Staff console</h1>
+<p class="lead">All workspaces (invoice notes and secrets are not shown here).</p>
+<h2>Tenants</h2>
+<table><tr><th>ID</th><th>Name</th></tr>
+{% for t in tenants %}<tr><td>{{ t.pk }}</td><td>{{ t.name }}</td></tr>{% endfor %}
+</table>
+<h2>Users</h2>
+<table><tr><th>Username</th><th>Tenant</th><th>Role</th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.tenant.name|default:"—" }}</td><td>{{ u.role }}</td></tr>{% endfor %}
+</table>
+<h2>Recent tickets</h2>
+<table><tr><th>Tenant</th><th>Subject</th><th>Status</th></tr>
+{% for t in tickets %}<tr><td>{{ t.tenant.name }}</td><td>{{ t.subject }}</td><td>{{ t.status }}</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

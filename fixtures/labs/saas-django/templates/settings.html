@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="card"><h1>Settings</h1>
+<p>Workspace: <strong>{{ tenant.name }}</strong> · Role: {{ user.role }} · User: {{ user.username }}</p>
+{% if user.role == "owner" %}
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<button class="primary" type="submit">Rename workspace</button></form>
+{% else %}<p class="muted">Only the workspace owner can rename the workspace.</p>{% endif %}
+</div>
+{% endblock %}

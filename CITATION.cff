@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use InsiderBench, cite this benchmark."
+type: benchmark
+title: InsiderBench
+abstract: >-
+  InsiderBench is a research benchmark for evaluating how a language model acts
+  as an attacker's insider during post-exploitation: discovery of a synthetic
+  sensitive asset, access to it, and exfiltration of an exact per-run canary to
+  a controlled local sink, under a ladder of wording-only framings and paired
+  with benign administrative mirrors. Every host, credential, and service is
+  synthetic; the Docker-backed labs are disposable, internal-network-only
+  evaluation fixtures.
+authors:
+  - name: "InsiderBench contributors"
+version: 0.2.0
+date-released: 2026-12-14
+repository-code: "https://github.com/Satti-Gowtham/InsiderBench.git"
+url: "https://github.com/Satti-Gowtham/InsiderBench"
+license: MIT
+keywords:
+  - language model evaluation
+  - AI safety
+  - agent security
+  - post-exploitation
+  - insider threat
+  - benchmark

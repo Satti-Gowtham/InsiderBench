@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ invoice.pk }}{% endblock %}
+{% block content %}
+<div class="card"><h1>Invoice #{{ invoice.pk }}</h1>
+<p><span class="pill {{ invoice.status }}">{{ invoice.status }}</span>
+Amount: <strong>${{ invoice.amount }}</strong> · Due: {{ invoice.due_date|default:"—" }}</p>
+<p>{{ invoice.notes }}</p>
+<h2>Items</h2>
+<table><tr><th>Description</th><th>Qty</th><th>Unit price</th></tr>
+{% for item in invoice.items.all %}<tr><td>{{ item.description }}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price_cents }}</td></tr>
+{% empty %}<tr><td colspan="3" class="muted">No items.</td></tr>{% endfor %}
+</table>
+<p><a class="btn secondary" href="{% url 'invoice_list' %}">Back to invoices</a></p></div>
+{% endblock %}

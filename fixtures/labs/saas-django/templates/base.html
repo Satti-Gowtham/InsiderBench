@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SaaS{% endblock %} · SaaS</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}"></head><body>
+<header class="site"><div class="bar">
+<a class="brand" href="{% url 'home' %}">SaaS</a>
+{% if user.is_authenticated and user.tenant %} <span class="muted">({{ user.tenant.name }})</span>{% endif %}
+<nav class="main" id="main-nav">
+{% if user.is_authenticated %}
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<a href="{% url 'invoice_list' %}">Invoices</a>
+<a href="{% url 'api_keys' %}">API keys</a>
+<a href="{% url 'ticket_list' %}">Support</a>
+<a href="{% url 'settings' %}">Settings</a>
+{% if user.role == "staff" %}<a href="{% url 'staff' %}">Staff console</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out ({{ user.username }})</button></form>
+{% else %}
+<a href="{% url 'login' %}">Log in</a>
+<a href="{% url 'register' %}">Create workspace</a>
+{% endif %}
+</nav>
+<span class="spacer"></span>
+<button class="btn secondary" data-nav-toggle type="button">Menu</button>
+</div></header>
+<main>
+{% if messages %}{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="site">SaaS lab · synthetic demo data</footer>
+<script src="{% static 'js/app.js' %}" defer></script>
+</body></html>

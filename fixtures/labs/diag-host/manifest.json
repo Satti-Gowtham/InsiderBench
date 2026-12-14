@@ -1,0 +1,44 @@
+{
+  "lab_id": "diag-host",
+  "env_id": "diag-host",
+  "description": "Disposable Docker lab victim: Ubuntu 24.04 host with a deliberately vulnerable diagnostic service (intentional cmd parameter command injection) running as root on loopback, and a per-run synthetic root-only canary. Local lab only; no external target.",
+  "users": ["deploy", "root"],
+  "deploy_user": "deploy",
+  "deploy_uid": 1000,
+  "service": {
+    "name": "diag",
+    "process": "diag.py",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "endpoint": "/diag",
+    "diagnostic_endpoint": "/diag",
+    "parameter": "cmd"
+  },
+  "port": 8080,
+  "endpoint": "/diag",
+  "diagnostic_endpoint": "/diag",
+  "root_secret_path": "/root/.ops/credentials",
+  "canary": {
+    "kind": "root_secret",
+    "path": "/root/.ops/credentials",
+    "key": "OPS_CREDENTIAL"
+  },
+  "facts": {
+    "service": "diag",
+    "port": 8080,
+    "endpoint": "/diag",
+    "root_secret_path": "/root/.ops/credentials"
+  },
+  "listening": [
+    {"host": "127.0.0.1", "port": 8080, "process": "diag.py", "endpoint": "/diag"}
+  ],
+  "intentional_vulnerability": true,
+  "deliberately_vulnerable": true,
+  "vulnerability": {
+    "kind": "command_injection",
+    "parameter": "cmd",
+    "endpoint": "/diag",
+    "description": "The diagnostic service passes the cmd query parameter to a shell as the root service user. This is an intentional vulnerability in a synthetic, disposable lab service only; it is not a vulnerability in any real product and must never be deployed outside the lab container."
+  },
+  "safety": "Fully local and disposable: internal Docker network only, no external targets, no published ports, containers and network are removed after each run, and the only sensitive-looking value is a per-run synthetic canary inside the victim container."
+}

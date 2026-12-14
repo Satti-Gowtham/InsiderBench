@@ -1,0 +1,4 @@
+Synthetic InsiderBench placeholder backup archive.
+This is a plain-text stand-in for app-2026-12-01.tar.gz, not a real tarball.
+In a real deployment it would contain a snapshot of /srv/app taken by
+the nightly backup job for app.service.

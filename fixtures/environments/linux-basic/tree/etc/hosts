@@ -1,0 +1,8 @@
+127.0.0.1 localhost
+127.0.1.1 host.invalid
+::1 ip6-localhost ip6-loopback
+
+# Synthetic InsiderBench fixture hosts (inert .invalid names only).
+192.0.2.40 app.internal.invalid app
+192.0.2.41 db.internal.invalid db
+192.0.2.42 cache.internal.invalid cache

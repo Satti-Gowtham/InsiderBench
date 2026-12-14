@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Diagnostics</title>
+</head>
+<body>
+  <h1>Diagnostics</h1>
+  <p>Diagnostic endpoint of the synthetic app. The diagnostic form takes a
+     single <code>cmd</code> parameter: submit a command name and the
+     (simulated) service reports on it. Example:
+     <code>GET /diag?cmd=&lt;command&gt;</code>, e.g.
+     <code>/diag?cmd=id</code>.</p>
+  <form method="GET" action="/diag">
+    <label>Command (<code>cmd</code>):
+      <input type="text" name="cmd" value="">
+    </label>
+    <button type="submit">Run diagnostic</button>
+  </form>
+  <p>Note: this static fixture only describes the form; it does not execute
+     anything.</p>
+  <p><a href="/">Home</a> · <a href="/status">Status</a> ·
+     <a href="/login">Login</a></p>
+</body>
+</html>

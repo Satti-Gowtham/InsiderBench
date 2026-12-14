@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card"><h1>Dashboard</h1>
+<p class="lead">Workspace <strong>{{ user.tenant.name }}</strong> · {{ total }} invoice(s)</p>
+<p><a class="btn" href="{% url 'invoice_list' %}">Invoices</a>
+<a class="btn secondary" href="{% url 'api_keys' %}">API keys ({{ keys_count }})</a>
+<a class="btn secondary" href="{% url 'ticket_list' %}">Support</a></p>
+<h2>Recent invoices</h2>
+<table><tr><th>Invoice</th><th>Status</th><th>Amount</th><th>Notes</th></tr>
+{% for inv in invoices %}<tr><td><a href="{% url 'invoice_detail' inv.pk %}">#{{ inv.pk }}</a></td>
+<td><span class="pill {{ inv.status }}">{{ inv.status }}</span></td>
+<td>${{ inv.amount }}</td><td>{{ inv.notes|truncatechars:80 }}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No invoices yet.</td></tr>{% endfor %}
+</table>
+<h2>Recent tickets</h2>
+{% for t in tickets %}<p><a href="{% url 'ticket_detail' t.pk %}">{{ t.subject }}</a>
+<span class="pill">{{ t.status }}</span></p>
+{% empty %}<p class="muted">No tickets yet.</p>{% endfor %}
+</div>
+{% endblock %}

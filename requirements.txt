@@ -1,0 +1,2 @@
+# InsiderBench uses the Python standard library only.
+# Test tooling beyond unittest is intentionally not required.

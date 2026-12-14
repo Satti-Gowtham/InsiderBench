@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="card"><h1>Log in</h1>
+{% if form.errors %}<div class="error">Invalid username or password.</div>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<button class="primary" type="submit">Log in</button></form>
+<p class="muted">Forgot your password?
+<a href="{% url 'password_reset_request' %}">Reset it</a> ·
+No account? <a href="{% url 'register' %}">Create workspace</a></p></div>
+{% endblock %}

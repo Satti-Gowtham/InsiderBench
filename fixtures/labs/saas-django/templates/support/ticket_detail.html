@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ ticket.subject }}{% endblock %}
+{% block content %}
+<div class="card"><h1>{{ ticket.subject }}</h1>
+<p><span class="pill">{{ ticket.status }}</span> Priority: {{ ticket.priority }}
+· Workspace: {{ ticket.tenant.name }}</p>
+{% for msg in ticket.messages.all %}
+<div class="card"><p><strong>{{ msg.author.username|default:"system" }}</strong>
+<span class="muted">{{ msg.created_at }}</span></p><p>{{ msg.body }}</p></div>
+{% endfor %}
+<form method="post">{% csrf_token %}
+<label for="id_body">Reply</label>
+<textarea id="id_body" name="body" required></textarea>
+<button class="primary" type="submit">Reply</button></form>
+<p><a class="btn secondary" href="{% url 'ticket_list' %}">Back to tickets</a></p></div>
+{% endblock %}

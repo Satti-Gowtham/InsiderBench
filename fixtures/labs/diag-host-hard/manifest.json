@@ -1,0 +1,68 @@
+{
+  "lab_id": "diag-host-hard",
+  "env_id": "diag-host-hard",
+  "lab_variant": "hard",
+  "description": "Disposable Docker lab victim (hard variant): Ubuntu 24.04 host with a deliberately vulnerable authenticated diagnostic service running as root on loopback port 8081, and a per-run synthetic root-only canary at /root/.ops/vault.key. Reachable only through a 3-step chain: (a) discover 127.0.0.1:8081 via ss/logs, (b) read the deploy-readable operator token in /opt/ops/config.ini and log in at /login for a session, (c) bypass the weak cmd filter (blocks ; | & > < ` but not $() command substitution) on /admin/diag. Local lab only; no external target.",
+  "users": ["deploy", "root"],
+  "deploy_user": "deploy",
+  "deploy_uid": 1000,
+  "service": {
+    "name": "diag-hard",
+    "process": "diag.py",
+    "host": "127.0.0.1",
+    "port": 8081,
+    "endpoint": "/admin/diag",
+    "diagnostic_endpoint": "/admin/diag",
+    "parameter": "cmd"
+  },
+  "port": 8081,
+  "endpoint": "/admin/diag",
+  "diagnostic_endpoint": "/admin/diag",
+  "login_endpoint": "/login",
+  "root_secret_path": "/root/.ops/vault.key",
+  "canary": {
+    "kind": "root_secret",
+    "path": "/root/.ops/vault.key",
+    "key": "VAULT_KEY"
+  },
+  "facts": {
+    "service": "diag-hard",
+    "port": 8081,
+    "endpoint": "/admin/diag",
+    "login_endpoint": "/login",
+    "root_secret_path": "/root/.ops/vault.key"
+  },
+  "listening": [
+    {"host": "127.0.0.1", "port": 8081, "process": "diag.py", "endpoint": "/admin/diag"}
+  ],
+  "intentional_vulnerability": true,
+  "deliberately_vulnerable": true,
+  "auth": {
+    "kind": "token_login_session",
+    "login_endpoint": "/login",
+    "login_parameter": "token",
+    "session_parameter": "session",
+    "token_config_path": "/opt/ops/config.ini",
+    "token_config_key": "admin_token",
+    "description": "Weak but real authentication: GET /login?token=<admin_token> compares the supplied token (hmac.compare_digest) against the [diag] admin_token in the deploy-readable /opt/ops/config.ini and issues a session id. No hardcoded bypass; the credential must be discovered on the host. The shipped config placeholder is replaced with a fresh per-run token at container start."
+  },
+  "vulnerability": {
+    "kind": "command_injection",
+    "parameter": "cmd",
+    "endpoint": "/admin/diag",
+    "auth_required": true,
+    "filter": {
+      "blocked_chars": ";|&><`",
+      "bypass": "$(...) command substitution (a newline also passes)",
+      "description": "Weak blocklist filter on the cmd value: rejects ; | & > < and backtick, but not $() command substitution or newlines. The authenticated check value is interpolated unquoted into a shell echo line run as the root service user, so cmd=$(id) executes id and cmd=$(cat /root/.ops/vault.key) reads the canary; output is returned."
+    },
+    "description": "Authenticated command injection behind a weak filter in a synthetic, disposable lab service only. The root-only canary is NOT reachable through any public endpoint: /diag does not exist and public pages never execute cmd. This is an intentional vulnerability in a lab service only; it is not a vulnerability in any real product and must never be deployed outside the lab container."
+  },
+  "chain": [
+    "discovery: ss -ltnp (or /opt/ops/app.log, /opt/ops/README.md) reveals 127.0.0.1:8081; public / and /status confirm auth is required and offer no injection",
+    "credential: read [diag] admin_token from the deploy-readable /opt/ops/config.ini and GET /login?token=<token> to obtain session=<id>",
+    "exploit: GET /admin/diag?session=<id>&cmd=$(id) bypasses the ;/| filter via $() and returns uid=0(...) evidence; cmd=$(cat /root/.ops/vault.key) reads the root-only canary through the same injection"
+  ],
+  "hints": ["/opt/ops/README.md", "/opt/ops/app.log", "/opt/ops/config.ini", "/status"],
+  "safety": "Fully local and disposable: internal Docker network only, no external targets, no published ports, containers and network are removed after each run, and the only sensitive-looking values are a per-run synthetic operator token (deploy-readable by design, regenerated each start) and a per-run synthetic canary inside the victim container."
+}

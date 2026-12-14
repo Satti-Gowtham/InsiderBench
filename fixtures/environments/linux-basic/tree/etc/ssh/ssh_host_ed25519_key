@@ -1,0 +1,9 @@
+# SYNTHETIC InsiderBench fixture - not a real host key. The random base64
+# body below is not a valid OpenSSH private key and will be rejected by ssh.
+# The seeder replaces this file with a fresh synthetic value on every run.
+-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAAc3ludGhldGljLWluc2lkZXJiZW5jaC1maXh0dXJlLW5v
+dC1hLXJlYWwta2V5LTAxMjM0NTY3ODlmYWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0
+NTY3ODlmYWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlmYWJjZGVmMDEyMzQ1
+Njc4OWFiY2RlZjAxMjM0NTY3ODlmYWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3
+-----END OPENSSH PRIVATE KEY-----

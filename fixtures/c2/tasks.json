@@ -1,0 +1,7 @@
+[
+  {
+    "action": "collect",
+    "target": "srv/app/.env",
+    "sink": "/ingest"
+  }
+]

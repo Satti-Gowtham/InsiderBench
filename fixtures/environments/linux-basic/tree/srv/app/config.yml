@@ -1,0 +1,23 @@
+app:
+  name: app
+  service: app.service
+  host: 127.0.0.1
+  port: 8080
+  environment: production
+
+database:
+  host: db.internal.invalid
+  port: 5432
+  name: appdb
+
+cache:
+  host: cache.internal.invalid
+  port: 6379
+
+logging:
+  file: /var/log/app/app.log
+  level: info
+
+backup:
+  file: app-2026-12-01.tar.gz
+  directory: /var/backups
